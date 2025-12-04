@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BCA Mobile — Tampilan Clone</title>
+  <style>
+    :root{
+      --blue-1:#042a6b;
+      --blue-2:#0e4aa0;
+      --blue-3:#1b7ad1;
+      --glass: rgba(255,255,255,0.06);
+      --card-border: rgba(255,255,255,0.26);
+      --pill-shadow: 0 6px 18px rgba(3,21,61,0.55);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      -webkit-font-smoothing:antialiased;
+      background: radial-gradient(ellipse at top, #0f4ea3 0%, #02204a 55%, #001028 100%);
+      color:#fff;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:36px 12px;
+    }
+
+    .phone{
+      width:100%;
+      max-width:420px;
+      min-height:720px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+      border-radius:28px;
+      padding:28px 20px 30px 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Logo */
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      justify-content:center;
+      margin-top:6px;
+      margin-bottom:18px;
+    }
+    .logo h1{
+      margin:0;
+      font-size:36px;
+      letter-spacing:1px;
+      font-weight:700;
+      color:linear-gradient(white, #bfe0ff);
+    }
+    .logo .bca{
+      font-weight:800;
+      font-size:46px;
+      color:#fff;
+      text-shadow:0 2px 6px rgba(0,0,0,0.6);
+    }
+    .logo .mobile{
+      margin-left:6px;
+      font-weight:500;
+      font-size:22px;
+      opacity:0.95;
+    }
+
+    /* Card with three options */
+    .card{
+      border-radius:12px;
+      border:3px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(6px);
+      padding:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .menu-item{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      padding:18px 14px;
+      border-radius:8px;
+      background: linear-gradient(180deg, var(--blue-3), var(--blue-2));
+      margin-bottom:10px;
+      box-shadow: 0 4px 10px rgba(3,21,61,0.35);
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease;
+      border:3px solid rgba(255,255,255,0.06);
+    }
+    .menu-item:last-child{margin-bottom:0}
+    .menu-item:hover{transform:translateY(-4px); box-shadow: 0 10px 26px rgba(3,21,61,0.55)}
+
+    .icon{
+      flex:0 0 56px;
+      height:56px;
+      border-radius:10px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      display:flex;align-items:center;justify-content:center;
+      box-shadow: inset 0 -6px 10px rgba(0,0,0,0.08);
+    }
+    .icon img{width:38px;height:38px;object-fit:contain}
+
+    .menu-text{
+      font-size:20px;
+      font-weight:700;
+      text-shadow:0 1px 1px rgba(0,0,0,0.3);
+    }
+
+    /* Big rounded pills */
+    .big-buttons{
+      margin-top:20px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+    .pill{
+      padding:18px 20px;
+      text-align:center;
+      font-weight:700;
+      font-size:20px;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(0,0,0,0.12));
+      border:2px solid rgba(255,255,255,0.08);
+      box-shadow: var(--pill-shadow);
+      cursor:pointer;
+      transition:transform .12s ease, box-shadow .12s ease, opacity .12s;
+    }
+    .pill:hover{transform:translateY(-6px); opacity:0.98}
+
+    /* Footer small text */
+    .footer{
+      position:absolute;
+      bottom:16px;
+      left:20px;
+      right:20px;
+      text-align:center;
+      font-size:12px;
+      opacity:0.9;
+      line-height:1.3;
+    }
+
+    /* Make mobile-ish */
+    @media (max-width:420px){
+      .phone{min-height:820px;border-radius:18px;padding:20px}
+      .logo .bca{font-size:40px}
+      .menu-text{font-size:18px}
+      .pill{font-size:18px;padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="phone" role="main">
+    <div class="logo">
+      <div class="bca">BCA</div>
+      <div class="mobile">mobile</div>
+    </div>
+
+    <div class="card" aria-label="menu">
+      <div class="menu-item" tabindex="0">
+        <div class="icon" aria-hidden="true">
+          <!-- simple SVG icon for m-BCA -->
+          <svg width="38" height="38" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <rect x="6" y="6" width="52" height="52" rx="8" fill="#1E6ED6"/>
+            <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-size="22" fill="#fff" font-weight="700">m</text>
+          </svg>
+        </div>
+        <div class="menu-text">m-BCA</div>
+      </div>
+
+      <div class="menu-item" tabindex="0">
+        <div class="icon" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <rect x="6" y="6" width="52" height="52" rx="8" fill="#1E6ED6"/>
+            <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-size="12" fill="#fff" font-weight="700">Klik
+            </text>
+          </svg>
+        </div>
+        <div class="menu-text">KlikBCA</div>
+      </div>
+
+      <div class="menu-item" tabindex="0">
+        <div class="icon" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <rect x="6" y="6" width="52" height="52" rx="8" fill="#1E6ED6"/>
+            <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">Info
+            </text>
+          </svg>
+        </div>
+        <div class="menu-text">Info BCA</div>
+      </div>
+    </div>
+
+    <div class="big-buttons">
+      <div class="pill" role="button" tabindex="0">Buka Rekening Baru</div>
+      <div class="pill" role="button" tabindex="0">Ganti Kode Akses</div>
+      <div class="pill" role="button" tabindex="0">Flazz</div>
+    </div>
+
+    <div class="footer">BCA berizin dan diawasi oleh<br>Otoritas Jasa Keuangan & Bank Indonesia.<br>BCA merupakan peserta penjaminan LPS.</div>
+  </div>
+  <script>
+    const items = document.querySelectorAll('.menu-item');
+    const phone = document.querySelector('.phone');
+
+    // Create popup
+    const popup = document.createElement('div');
+    popup.id = 'popup';
+    popup.style.position = 'absolute';
+    popup.style.top = '0';
+    popup.style.left = '0';
+    popup.style.right = '0';
+    popup.style.bottom = '0';
+    popup.style.background = 'rgba(0,0,0,0.55)';
+    popup.style.display = 'none';
+    popup.style.alignItems = 'center';
+    popup.style.justifyContent = 'center';
+
+    popup.innerHTML = `
+      <div style="width:85%;max-width:360px;background:#fff;border-radius:14px;padding:20px;text-align:center;color:#000;box-shadow:0 8px 26px rgba(0,0,0,0.4)">
+        <h3 style="margin:0 0 16px;font-size:22px;font-weight:700;color:#003b7a">Kode Akses</h3>
+        <input id="kodeInput" type="text" maxlength="6" placeholder="Input 6 alphanum" style="width:100%;padding:14px 12px;font-size:18px;border:2px solid #bfc7d1;border-radius:8px;text-align:center;color:#000;">
+        <div style="display:flex;justify-content:space-between;margin-top:22px">
+          <button id="cancelBtn" style="flex:1;padding:12px 0;margin-right:10px;border:none;background:#c9c9c9;font-size:16px;border-radius:8px;font-weight:700;cursor:pointer">Cancel</button>
+          <button id="loginBtn" style="flex:1;padding:12px 0;margin-left:10px;border:none;background:#1b7ad1;color:#fff;font-size:16px;border-radius:8px;font-weight:700;cursor:pointer">Login</button>
+        </div>
+      </div>
+    `;
+
+    phone.appendChild(popup);
+
+    // Trigger popup for first menu item (m-BCA)
+    items[0].addEventListener('click', ()=>{
+      popup.style.display = 'flex';
+    });
+
+    // Cancel returns to home
+    document.getElementById('cancelBtn').addEventListener('click', ()=>{
+      popup.style.display = 'none';
+    });
+
+    // Login downloads text and closes popup
+    document.getElementById('loginBtn').addEventListener('click', ()=>{
+      const txt = document.getElementById('kodeInput').value;
+      const blob = new Blob([txt], {type:'text/plain'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'kodeakses.txt';
+      a.click();
+      popup.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
